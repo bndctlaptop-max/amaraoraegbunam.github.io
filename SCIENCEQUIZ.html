@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SUSU COLLEGE - SS2 Science Test</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #74ebd5 0%, #acb6e5 100%);
+    color: #333;
+  }
+  .centered {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  .login-container, .test-container, .result-container, .ranking-container {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 850px;
+    margin: 20px auto;
+  }
+  h1, h2, h3 {
+    text-align: center;
+    color: #00509e;
+    margin-bottom: 20px;
+  }
+  input[type="text"] {
+    padding: 12px;
+    width: 100%;
+    margin-bottom: 15px;
+    border: 1.8px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+  }
+  button {
+    padding: 12px 25px;
+    background: #00509e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: background 0.3s ease;
+    margin-top: 10px;
+  }
+  button:hover {
+    background: #003f7d;
+  }
+  label {
+    display: block;
+    margin: 8px 0 6px;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .question-block {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+  }
+  .correction {
+    background: #ffe0e0;
+    padding: 12px;
+    border-left: 5px solid #d9534f;
+    margin-top: 10px;
+    border-radius: 6px;
+  }
+  .score-box {
+    background: #e0ffe0;
+    padding: 15px;
+    margin: 15px 0;
+    border-left: 5px solid #28a745;
+    border-radius: 6px;
+    font-size: 18px;
+  }
+  .print-btn {
+    background: #28a745;
+    margin-top: 15px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+  }
+  th, td {
+    padding: 10px 8px;
+    border: 1px solid #ddd;
+    text-align: center;
+  }
+  th {
+    background-color: #00509e;
+    color: white;
+  }
+  .footer-note {
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div id="loginPage" class="centered">
+  <div class="login-container">
+    <h1>SUSU COLLEGE</h1>
+    <h2>Teacher: ICHEKE BENEDICT</h2>
+    <p><strong>Student Login</strong></p>
+    <input type="text" id="studentName" placeholder="Enter Student Name" required />
+    <input type="text" id="studentId" placeholder="Enter Student ID" required />
+    <input type="text" id="studentClass" placeholder="Enter Class (e.g., SS2)" required />
+    <button onclick="startTest()">Start Test</button>
+    <hr />
+    <p style="text-align:center; font-weight:bold;">Teacher Access</p>
+    <button onclick="showRankingPage()" style="background:#8a2be2; width: 100%;">View Ranking & Results</button>
+  </div>
+</div>
+
+<script>
+  // Corrected 20 SS2-level science questions
+  const questions = [
+    // BIOLOGY
+    {question:"What is the basic unit of life?", options:["Cell","Organ","Tissue","Organism"], answer:"Cell"},
+    {question:"The part of the plant that anchors it to the ground is called?", options:["Leaf","Root","Stem","Flower"], answer:"Root"},
+    {question:"Which blood cells fight infection?", options:["Red cells","White cells","Platelets","Plasma"], answer:"White cells"},
+    {question:"What gas do plants absorb during photosynthesis?", options:["Oxygen","Hydrogen","Carbon Dioxide","Nitrogen"], answer:"Carbon Dioxide"},
+    {question:"The process of converting glucose to energy is called?", options:["Photosynthesis","Respiration","Fermentation","Digestion"], answer:"Respiration"},
+    // CHEMISTRY
+    {question:"The atomic number of carbon is?", options:["6","12","14","8"], answer:"6"},
+    {question:"Which of these is a noble gas?", options:["Oxygen","Nitrogen","Argon","Hydrogen"], answer:"Argon"},
+    {question:"Which of these is an alkali metal?", options:["Calcium","Potassium","Iron","Aluminum"], answer:"Potassium"},
+    {question:"What is the chemical formula of water?", options:["H2O","O2","CO2","NaCl"], answer:"H2O"},
+    {question:"Which of these is an acid?", options:["NaOH","HCl","KOH","Ca(OH)2"], answer:"HCl"},
+    // PHYSICS
+    {question:"Which instrument measures temperature?", options:["Thermometer","Barometer","Voltmeter","Ammeter"], answer:"Thermometer"},
+    {question:"A body of mass 2kg accelerates at 4 m/s². What is the force?", options:["6N","8N","4N","2N"], answer:"8N"},
+    {question:"What is the speed of light in vacuum?", options:["3x10^8 m/s","1.5x10^8 m/s","3000 m/s","3x10^6 m/s"], answer:"3x10^8 m/s"},
+    {question:"Unit of resistance is?", options:["Ampere","Volt","Ohm","Watt"], answer:"Ohm"},
+    {question:"Which of these is a scalar quantity?", options:["Velocity","Force","Acceleration","Speed"], answer:"Speed"},
+    // GENERAL SCIENCE
+    {question:"What is the boiling point of water at sea level?", options:["100°C","90°C","80°C","110°C"], answer:"100°C"},
+    {question:"Which part of the eye controls the amount of light entering?", options:["Cornea","Lens","Pupil","Iris"], answer:"Iris"},
+    {question:"Photosynthesis mainly occurs in which organelle?", options:["Mitochondria","Nucleus","Chloroplast","Ribosome"], answer:"Chloroplast"},
+    {question:"What is the main component of air?", options:["Oxygen","Carbon dioxide","Nitrogen","Hydrogen"], answer:"Nitrogen"},
+    {question:"Which vitamin is produced when skin is exposed to sunlight?", options:["Vitamin A","Vitamin B","Vitamin C","Vitamin D"], answer:"Vitamin D"}
+  ];
+
+  let studentName = '';
+  let studentId = '';
+  let studentClass = '';
+
+  function startTest() {
+    studentName = document.getElementById('studentName').value.trim();
+    studentId = document.getElementById('studentId').value.trim();
+    studentClass = document.getElementById('studentClass').value.trim();
+
+    if(!studentName || !studentId || !studentClass){
+      alert("Please enter Name, Student ID and Class.");
+      return;
+    }
+
+    if(localStorage.getItem('hasSubmitted_' + studentId)) {
+      alert("You have already taken the test. Retake is not allowed.");
+      return;
+    }
+
+    localStorage.setItem('studentName_' + studentId, studentName);
+    localStorage.setItem('studentClass_' + studentId, studentClass);
+    localStorage.setItem('startTime_' + studentId, new Date().toISOString());
+
+    document.getElementById('loginPage').style.display = 'none';
+    showTestPage();
+  }
+
+  function showTestPage() {
+    const container = document.createElement('div');
+    container.className = 'test-container';
+
+    container.innerHTML = `<h2>SS2 Science Test - 20 Questions</h2><form id="quizForm"></form>`;
+    document.body.appendChild(container);
+
+    const form = container.querySelector('#quizForm');
+
+    questions.forEach((q, idx) => {
+      const qBlock = document.createElement('div');
+      qBlock.className = 'question-block';
+
+      let qHTML = `<p><strong>Q${idx + 1}.</strong> ${q.question}</p>`;
+      q.options.forEach(opt => {
+        qHTML += `
+          <label>
+            <input type="radio" name="q${idx}" value="${opt}" required />
+            ${opt}
+          </label>`;
+      });
+
+      qBlock.innerHTML = qHTML;
+      form.appendChild(qBlock);
+    });
+
+    form.innerHTML += `<button type="submit">Submit Test</button>`;
+    form.onsubmit = handleSubmit;
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    let score = 0;
+    let corrections = [];
+
+    for(let i = 0; i < questions.length; i++) {
+      const selected = document.querySelector(`input[name="q${i}"]:checked`);
+      if(selected) {
+        if(selected.value === questions[i].answer) {
+          score++;
+        } else {
+          corrections.push({
+            question: questions[i].question,
+            correct: questions[i].answer,
+            yourAnswer: selected.value
+          });
+        }
+      }
+    }
+
+    localStorage.setItem('score_' + studentId, score);
+    localStorage.setItem('corrections_' + studentId, JSON.stringify(corrections));
+    localStorage.setItem('submitTime_' + studentId, new Date().toLocaleString());
+    localStorage.setItem('hasSubmitted_' + studentId, 'true');
+
+    localStorage.setItem('studentName_' + studentId, studentName);
+    localStorage.setItem('studentClass_' + studentId, studentClass);
+
+    showResultPage(score, corrections, questions.length);
+  }
+
+  function showResultPage(score, corrections, total) {
+    document.body.innerHTML = '';
+
+    const container = document.createElement('div');
+    container.className = 'result-container';
+
+    let html = `
+      <h2>Test Submitted Successfully</h2>
+      <div class="score-box">
+        <p><strong>Name:</strong> ${studentName}</p>
+        <p><strong>Student ID:</strong> ${studentId}</p>
+        <p><strong>Class:</strong> ${studentClass}</p>
+        <p><strong>Total Score:</strong> ${score} out of ${total}</p>
+        <p><strong>Percentage:</strong> ${Math.round((score/total)*100)}%</p>
+        <p><strong>Submitted on:</strong> ${localStorage.getItem('submitTime_' + studentId)}</p>
+      </div>
+    `;
+
+    if (corrections.length > 0) {
+      html += `<h3>Review Incorrect Answers</h3>`;
+      corrections.forEach(c => {
+        html += `
+          <div class="correction">
+            <p><strong>Q:</strong> ${c.question}</p>
+            <p><strong>Your answer:</strong> ${c.yourAnswer}</p>
+            <p><strong>Correct answer:</strong> ${c.correct}</p>
+          </div>
+        `;
+      });
+    } else {
+      html += `<p>Congratulations! You answered all questions correctly.</p>`;
+    }
+
+    html += `<button onclick="location.reload()">Back to Login</button>`;
+    container.innerHTML = html;
+
+    document.body.appendChild(container);
+  }
+
+  function showRankingPage() {
+    const pwd = prompt("Enter teacher password:");
+    if(pwd !== 'zxcvbnm'){
+      alert("Incorrect password.");
+      return;
+    }
+
+    document.getElementById('loginPage').style.display = 'none';
+
+    const container = document.createElement('div');
+    container.className = 'ranking-container';
+
+    let students = [];
+
+    // gather student ids by checking localStorage keys
+    for(let i = 0; i < localStorage.length; i++){
+      const key = localStorage.key(i);
+      if(key.startsWith('hasSubmitted_') && localStorage.getItem(key) === 'true'){
+        const id = key.replace('hasSubmitted_','');
+        const name = localStorage.getItem('studentName_' + id) || 'Unknown';
+        const cls = localStorage.getItem('studentClass_' + id) || 'Unknown';
+        const score = parseInt(localStorage.getItem('score_' + id)) || 0;
+        const submitTime = localStorage.getItem('submitTime_' + id) || 'N/A';
+        students.push({id, name, cls, score, submitTime});
+      }
+    }
+
+    if(students.length === 0){
+      container.innerHTML = `<h2>No student results found yet.</h2><button onclick="location.reload()">Back to Login</button>`;
+      document.body.appendChild(container);
+      return;
+    }
+
+    // Sort students by score descending, then by submitTime ascending
+    students.sort((a,b) => {
+      if(b.score !== a.score) return b.score - a.score;
+      return new Date(a.submitTime) - new Date(b.submitTime);
+    });
+
+    let tableHTML = `
+      <h2>All Student Results - SUSU COLLEGE</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Position</th>
+            <th>Name</th>
+            <th>Student ID</th>
+            <th>Class</th>
+            <th>Score</th>
+            <th>Percentage</th>
+            <th>Submission Time</th>
+          </tr>
+        </thead>
+        <tbody>
+    `;
+
+    students.forEach((s, idx) => {
+      tableHTML += `
+        <tr>
+          <td>${idx+1}</td>
+          <td>${s.name}</td>
+          <td>${s.id}</td>
+          <td>${s.cls}</td>
+          <td>${s.score} / ${questions.length}</td>
+          <td>${Math.round((s.score/questions.length)*100)}%</td>
+          <td>${s.submitTime}</td>
+        </tr>
+      `;
+    });
+
+    tableHTML += `</tbody></table>`;
+    container.innerHTML = tableHTML;
+    container.innerHTML += `<button style="background:#00509e; margin-top:20px;" onclick="location.reload()">Back to Login</button>`;
+    container.innerHTML += `<button class="print-btn" onclick="window.print()">Print Results</button>`;
+
+    document.body.appendChild(container);
+  }
+</script>
+
+<div class="footer-note">Developed for SUSU COLLEGE by ICHEKE BENEDICT</div>
+
+</body>
+</html>
